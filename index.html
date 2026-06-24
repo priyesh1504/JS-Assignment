@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My To Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="header">
+    <h1>My To Do List</h1>
+    <p>Stay organised — one task at a time</p>
+  </div>
+
+  <div class="card">
+
+    <div class="input-area">
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="What needs to be done?">
+      </div>
+
+      <div class="select-row">
+        <select class="category-select" id="categorySelect">
+          <option value="" disabled selected>Select a category…</option>
+          <option value="personal">Personal</option>
+          <option value="books">Books to Read</option>
+          <option value="tobuy">To Buy</option>
+          <option value="work">Work</option>
+          <option value="health">Health & Fitness</option>
+          <option value="other">Other</option>
+        </select>
+
+        <button class="add-btn" onclick="addTask()">+ Add</button>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Filter:</span>
+      <button class="filter-chip active" data-filter="all" onclick="setFilter(this)">All</button>
+      <button class="filter-chip" data-filter="personal" onclick="setFilter(this)">Personal</button>
+      <button class="filter-chip" data-filter="books" onclick="setFilter(this)">Books</button>
+      <button class="filter-chip" data-filter="tobuy" onclick="setFilter(this)">To Buy</button>
+      <button class="filter-chip" data-filter="work" onclick="setFilter(this)">Work</button>
+      <button class="filter-chip" data-filter="health" onclick="setFilter(this)">Health</button>
+    </div>
+
+    <ul class="task-list" id="taskList"></ul>
+
+    <div class="empty-state" id="emptyState">
+      <div class="icon"><p>No tasks yet</p>
+      <small>Add a task above to get started</small></div>
+    </div>
+
+    <div class="stats">
+      <span id="statsText">0 tasks</span>
+      <button class="clear-done" onclick="clearDone()">Clear completed</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
